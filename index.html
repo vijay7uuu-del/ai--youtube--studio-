@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI YouTube Studio</title>
+<style>
+body{font-family:Arial;background:#f1f4fa;margin:0;color:#17243b}
+header{background:#18243b;color:white;padding:22px}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;padding:17px;margin:14px 0;border-radius:14px}
+button{background:#315de8;color:white;border:0;padding:13px;border-radius:9px;margin:5px}
+input{width:95%;padding:12px;border:1px solid #ccc;border-radius:8px}
+.agent{padding:9px;border-bottom:1px solid #ddd}
+#result{white-space:pre-wrap;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h2>🎬 AI YouTube Studio</h2>
+Hindi Kids Cartoon | 30 Seconds
+</header>
+<main>
+<div class="card">
+<h3>नया वीडियो बनाएँ</h3>
+<p>कहानी का विषय लिखें:</p>
+<input id="topic" value="हाथी और बंदर की दोस्ती">
+<br><br>
+<button onclick="makeStory()">11 AI Agents चलाएँ</button>
+</div>
+<div class="card">
+<h3>आपके 11 AI Agents</h3>
+<div id="agents"></div>
+</div>
+<div class="card">
+<h3>आपकी वीडियो कहानी</h3>
+<div id="result">अभी कोई कहानी नहीं बनी है।</div>
+<button onclick="approve()">मंजूर करें</button>
+<button onclick="reject()">बदलाव चाहिए</button>
+<div id="status"></div>
+</div>
+</main>
+<script>
+let names=["Idea","Script","Scene","Character","Image","Video","Voice","Music","Thumbnail","SEO","Approval"];
+document.getElementById("agents").innerHTML=names.map((n,i)=>"<div class='agent'>"+(i+1)+". "+n+" Agent</div>").join("");
+function makeStory(){
+let t=document.getElementById("topic").value;
+document.getElementById("result").innerText=
+"कहानी: "+t+"\n\n"+
+"सीन 1 (0-6 सेकंड): जंगल में हाथी और बंदर मिलते हैं।\n\n"+
+"सीन 2 (6-12 सेकंड): बंदर पेड़ पर परेशानी में है।\n\n"+
+"सीन 3 (12-18 सेकंड): हाथी उसकी मदद करता है।\n\n"+
+"सीन 4 (18-24 सेकंड): दोनों दोस्त बन जाते हैं।\n\n"+
+"सीन 5 (24-30 सेकंड): दोनों खुशी से जंगल में घूमते हैं।\n\n"+
+"सीख: हमें एक-दूसरे की मदद करनी चाहिए।";
+document.getElementById("status").innerText="कहानी तैयार है। आपकी मंजूरी बाकी है।";
+}
+function approve(){
+document.getElementById("status").innerText="मंजूरी दर्ज हुई। अभी YouTube Upload कनेक्ट नहीं है।";
+}
+function reject(){
+document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें।";
+}
+</script>
+</body>
+</html>
