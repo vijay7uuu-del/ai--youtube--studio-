@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -8,12 +7,12 @@
 <style>
 body{font-family:Arial;background:#f1f4fa;margin:0;color:#17243b}
 header{background:#18243b;color:white;padding:22px}
-main{padding:16px;max-width:650px;margin:auto}
+main{padding:16px;max-width:700px;margin:auto}
 .card{background:white;padding:17px;margin:14px 0;border-radius:14px}
 button{background:#315de8;color:white;border:0;padding:13px;border-radius:9px;margin:5px}
 input{width:95%;padding:12px;border:1px solid #ccc;border-radius:8px}
 .agent{padding:9px;border-bottom:1px solid #ddd}
-#result{white-space:pre-wrap;line-height:1.6}
+.result{white-space:pre-wrap;line-height:1.6;background:#f5f7fc;padding:12px;border-radius:9px}
 </style>
 </head>
 <body>
@@ -24,44 +23,53 @@ Hindi Kids Cartoon | 30 Seconds
 <main>
 <div class="card">
 <h3>नया वीडियो बनाएँ</h3>
-<p>कहानी का विषय लिखें:</p>
+<p>कहानी का विषय:</p>
 <input id="topic" value="हाथी और बंदर की दोस्ती">
 <br><br>
 <button onclick="makeStory()">11 AI Agents चलाएँ</button>
 </div>
 <div class="card">
-<h3>आपके 11 AI Agents</h3>
+<h3>11 AI Agents</h3>
 <div id="agents"></div>
 </div>
 <div class="card">
 <h3>आपकी वीडियो कहानी</h3>
-<div id="result">अभी कोई कहानी नहीं बनी है।</div>
+<div id="result" class="result">अभी कोई कहानी नहीं बनी है।</div>
+</div>
+<div class="card">
+<h3>🎨 AI Cartoon Image Prompts</h3>
+<button onclick="makeImages()">5 Image Prompts बनाएँ</button>
+<div id="images" class="result">अभी कोई Prompt नहीं बना है।</div>
+</div>
+<div class="card">
+<h3>वीडियो मंजूरी</h3>
 <button onclick="approve()">मंजूर करें</button>
 <button onclick="reject()">बदलाव चाहिए</button>
 <div id="status"></div>
 </div>
 </main>
 <script>
-let names=["Idea","Script","Scene","Character","Image","Video","Voice","Music","Thumbnail","SEO","Approval"];
+const names=["Idea","Script","Scene","Character","Image","Video","Voice","Music","Thumbnail","SEO","Approval"];
 document.getElementById("agents").innerHTML=names.map((n,i)=>"<div class='agent'>"+(i+1)+". "+n+" Agent</div>").join("");
+const scenes=[
+"जंगल में छोटा नीला हाथी और भूरा बंदर मिलते हैं।",
+"बंदर पेड़ की डाल पर फँसा है।",
+"हाथी अपनी सूँड़ से बंदर की मदद करता है।",
+"बंदर हाथी को धन्यवाद देता है।",
+"दोनों खुशी से जंगल में घूमते हैं।"
+];
 function makeStory(){
 let t=document.getElementById("topic").value;
-document.getElementById("result").innerText=
-"कहानी: "+t+"\n\n"+
-"सीन 1 (0-6 सेकंड): जंगल में हाथी और बंदर मिलते हैं।\n\n"+
-"सीन 2 (6-12 सेकंड): बंदर पेड़ पर परेशानी में है।\n\n"+
-"सीन 3 (12-18 सेकंड): हाथी उसकी मदद करता है।\n\n"+
-"सीन 4 (18-24 सेकंड): दोनों दोस्त बन जाते हैं।\n\n"+
-"सीन 5 (24-30 सेकंड): दोनों खुशी से जंगल में घूमते हैं।\n\n"+
-"सीख: हमें एक-दूसरे की मदद करनी चाहिए।";
-document.getElementById("status").innerText="कहानी तैयार है। आपकी मंजूरी बाकी है।";
+document.getElementById("result").innerText="कहानी: "+t+"\n\n"+scenes.map((s,i)=>"सीन "+(i+1)+" ("+(i*6)+"-"+((i+1)*6)+" सेकंड): "+s).join("\n\n")+"\n\nसीख: हमें एक-दूसरे की मदद करनी चाहिए।";
+document.getElementById("status").innerText="कहानी तैयार है। मंजूरी बाकी है।";
 }
-function approve(){
-document.getElementById("status").innerText="मंजूरी दर्ज हुई। अभी YouTube Upload कनेक्ट नहीं है।";
+function makeImages(){
+let t=document.getElementById("topic").value;
+let prompts=scenes.map((s,i)=>"SCENE "+(i+1)+" - "+t+"\nCreate a beautiful 3D children's cartoon illustration. "+s+" Keep the same cute small blue baby elephant and little brown monkey in every scene. Consistent characters, lush green jungle, bright child-friendly colors, vertical 9:16, no text, no watermark.");
+document.getElementById("images").innerText=prompts.join("\n\n----------------\n\n");
 }
-function reject(){
-document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें।";
-}
+function approve(){document.getElementById("status").innerText="मंजूरी दर्ज हुई। YouTube Upload अभी कनेक्ट नहीं है.";}
+function reject(){document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें.";}
 </script>
 </body>
 </html>
