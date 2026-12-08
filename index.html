@@ -69,26 +69,17 @@ let t=document.getElementById("topic").value;
 let prompts=scenes.map((s,i)=>"SCENE "+(i+1)+" - "+t+"\nCreate a beautiful 3D children's cartoon illustration. "+s+" Keep the same cute small blue baby elephant and little brown monkey in every scene. Consistent characters, lush green jungle, bright child-friendly colors, vertical 9:16, no text, no watermark.");
 document.getElementById("images").innerText=prompts.join("\n\n----------------\n\n");
 }
-async function copyImages(){
-const text=document.getElementById("images").innerText;
-if(!text || text==="अभी कोई Prompt नहीं बना है।"){
-document.getElementById("status").innerText="पहले Image Prompts बनाएँ।";
+function copyImages(){
+let txt=document.getElementById("images").innerText;
+if(!txt || txt.includes("अभी कोई Prompt नहीं बना है")){
+alert("पहले 5 Image Prompts बनाएँ!");
 return;
 }
-try{
-await navigator.clipboard.writeText(text);
-document.getElementById("status").innerText="Image Prompts कॉपी हो गए।";
-}catch(error){
-const temp=document.createElement("textarea");
-temp.value=text;
-temp.style.position="fixed";
-temp.style.opacity="0";
-document.body.appendChild(temp);
-temp.select();
-const copied=document.execCommand("copy");
-temp.remove();
-document.getElementById("status").innerText=copied?"Image Prompts कॉपी हो गए।":"कॉपी नहीं हो सके। कृपया prompts को manually select करके copy करें।";
-}
+navigator.clipboard.writeText(txt).then(()=>{
+alert("सभी 5 Image Prompts कॉपी हो गए हैं!");
+}).catch(()=>{
+alert("कॉपी नहीं हो सका, कृपया मैन्युअल कॉपी करें।");
+});
 }
 function approve(){document.getElementById("status").innerText="मंजूरी दर्ज हुई। YouTube Upload अभी कनेक्ट नहीं है.";}
 function reject(){document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें.";}
