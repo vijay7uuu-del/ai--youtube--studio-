@@ -65,8 +65,15 @@ const scenes=[
 "दोनों खुशी से जंगल में घूमते हैं।"
 ];
 function makeStory(){
-let t=document.getElementById("topic").value;
-document.getElementById("result").innerText="कहानी: "+t+"\n\n"+scenes.map((s,i)=>"सीन "+(i+1)+" ("+(i*6)+"-"+((i+1)*6)+" सेकंड): "+s).join("\n\n")+"\n\nसीख: हमें हमेशा एक-दूसरे की मदद करनी चाहिए।";
+let t=document.getElementById("topic").value.trim() || "हाथी और बंदर की दोस्ती";
+let customScenes=[
+t+" की शुरुआत होती है जब जंगल में छोटा नीला हाथी और नन्हा भूरा बंदर मिलते हैं।",
+"अचानक बंदर ऊँची डाल पर फँस जाता है और मदद पुकारता है।",
+"नीला हाथी आगे बढ़ता है और अपनी सूँड़ से बंदर को सुरक्षित बचाता है।",
+"बंदर खुश होकर हाथी का दिल से धन्यवाद करता है।",
+"दोनों दोस्त मिलकर खुशी-खुशी खेलते हैं और साथ रहने का वादा करते हैं।"
+];
+document.getElementById("result").innerText="कहानी: "+t+"\n\n"+customScenes.map((s,i)=>"सीन "+(i+1)+" ("+(i*6)+"-"+((i+1)*6)+" सेकंड): "+s).join("\n\n")+"\n\nसीख: "+t+" से हमें सच्ची दोस्ती और मदद की भावना सीखने को मिलती है।";
 document.getElementById("status").innerText="कहानी तैयार है। मंजूरी बाकी है।";
 }
 function makeImages(){
