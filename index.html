@@ -48,6 +48,10 @@ Hindi Kids Cartoon | 30 Seconds
 <div id="voiceSeo" class="result">अभी Voiceover और SEO नहीं बना है।</div>
 </div>
 <div class="card">
+<h3>📦 पूरा वीडियो पैक</h3>
+<button onclick="buildFullPack()">पूरा पैक कॉपी करें</button>
+</div>
+<div class="card">
 <h3>वीडियो मंजूरी</h3>
 <button onclick="approve()">मंजूर करें</button>
 <button onclick="reject()">बदलाव चाहिए</button>
@@ -100,6 +104,26 @@ const title=topic+" | बच्चों की मज़ेदार हिं�
 const description="देखिए "+topic+" पर बनी प्यारी हिंदी बच्चों की कार्टून कहानी। इस मज़ेदार कहानी से बच्चों को दोस्ती और एक-दूसरे की मदद करने की सीख मिलती है।\n\n#HindiKahani #KidsCartoon #बच्चोंकीकहानी";
 const tags="हिंदी कहानी, बच्चों की कहानी, हिंदी कार्टून, kids cartoon, Hindi kids story, दोस्ती की कहानी, moral story for kids";
 document.getElementById("voiceSeo").innerText="🎙️ Voiceover Script\n\n"+voiceover+"\n\n📺 YouTube SEO\nशीर्षक: "+title+"\n\nविवरण:\n"+description+"\n\nTags: "+tags;
+}
+function buildFullPack(){
+let t=document.getElementById("topic").value.trim() || "हाथी और बंदर की दोस्ती";
+let storyText=document.getElementById("result").innerText;
+let imageText=document.getElementById("images").innerText;
+let voiceSeoText=document.getElementById("voiceSeo").innerText;
+
+let fullPack=
+"=== AI YOUTUBE STUDIO PACK ===\n"+
+"विषय: "+t+"\n\n"+
+storyText+"\n\n"+
+"=== IMAGE PROMPTS ===\n"+
+imageText+"\n\n"+
+voiceSeoText;
+
+navigator.clipboard.writeText(fullPack).then(()=>{
+alert("कहानी, Image Prompts, Voiceover और SEO — पूरा पैक कॉपी हो गया!");
+}).catch(()=>{
+alert("कॉपी नहीं हो सका, कृपया मैन्युअल कॉपी करें।");
+});
 }
 function approve(){document.getElementById("status").innerText="मंजूरी दर्ज हुई। YouTube Upload अभी कनेक्ट नहीं है.";}
 function reject(){document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें.";}
