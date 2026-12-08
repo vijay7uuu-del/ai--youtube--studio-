@@ -43,6 +43,11 @@ Hindi Kids Cartoon | 30 Seconds
 <div id="images" class="result">अभी कोई Prompt नहीं बना है।</div>
 </div>
 <div class="card">
+<h3>🎙️ Voiceover Script और YouTube SEO</h3>
+<button onclick="makeVoiceAndSeo()">Voice & SEO बनाएँ</button>
+<div id="voiceSeo" class="result">अभी Voiceover और SEO नहीं बना है।</div>
+</div>
+<div class="card">
 <h3>वीडियो मंजूरी</h3>
 <button onclick="approve()">मंजूर करें</button>
 <button onclick="reject()">बदलाव चाहिए</button>
@@ -80,6 +85,14 @@ alert("सभी 5 Image Prompts कॉपी हो गए हैं!");
 }).catch(()=>{
 alert("कॉपी नहीं हो सका, कृपया मैन्युअल कॉपी करें।");
 });
+}
+function makeVoiceAndSeo(){
+const topic=document.getElementById("topic").value.trim() || "हाथी और बंदर की दोस्ती";
+const voiceover="नमस्ते बच्चो! आज की कहानी है "+topic+"।\n\n"+scenes.map((scene,i)=>"सीन "+(i+1)+": "+scene).join("\n\n")+"\n\nइस कहानी से हमें सीख मिलती है कि हमें हमेशा एक-दूसरे की मदद करनी चाहिए। कहानी पसंद आई हो तो वीडियो को लाइक करें और चैनल को सब्सक्राइब करें। फिर मिलेंगे एक नई कहानी के साथ!";
+const title=topic+" | बच्चों की मज़ेदार हिंदी कार्टून कहानी";
+const description="देखिए "+topic+" पर बनी प्यारी हिंदी बच्चों की कार्टून कहानी। इस मज़ेदार कहानी से बच्चों को दोस्ती और एक-दूसरे की मदद करने की सीख मिलती है।\n\n#HindiKahani #KidsCartoon #बच्चोंकीकहानी";
+const tags="हिंदी कहानी, बच्चों की कहानी, हिंदी कार्टून, kids cartoon, Hindi kids story, दोस्ती की कहानी, moral story for kids";
+document.getElementById("voiceSeo").innerText="🎙️ Voiceover Script\n\n"+voiceover+"\n\n📺 YouTube SEO\nशीर्षक: "+title+"\n\nविवरण:\n"+description+"\n\nTags: "+tags;
 }
 function approve(){document.getElementById("status").innerText="मंजूरी दर्ज हुई। YouTube Upload अभी कनेक्ट नहीं है.";}
 function reject(){document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें.";}
