@@ -60,73 +60,94 @@ Hindi Kids Cartoon | 30 Seconds
 </main>
 <script>
 const names=["Idea","Script","Scene","Character","Image","Video","Voice","Music","Thumbnail","SEO","Approval"];
-document.getElementById("agents").innerHTML=names.map((n,i)=>"<div class='agent'>"+(i+1)+". "+n+" Agent</div>").join("");
-const scenes=[
-"जंगल में छोटा नीला हाथी और भूरा बंदर मिलते हैं।",
-"बंदर पेड़ की डाल पर फँसा है।",
-"हाथी अपनी सूँड़ से बंदर की मदद करता है।",
-"बंदर हाथी को धन्यवाद देता है।",
-"दोनों खुशी से जंगल में घूमते हैं।"
-];
+let currentScenes=[];
+let storyReady=false;
+let imageReady=false;
+let voiceReady=false;
+
+const $=id=>document.getElementById(id);
+
+$("agents").innerHTML=names.map((name,i)=>`<div class="agent">${i+1}. ${name} Agent</div>`).join("");
+
 function makeStory(){
-let t=document.getElementById("topic").value.trim() || "हाथी और बंदर की दोस्ती";
-let customScenes=[
-t+" की शुरुआत होती है जब जंगल में छोटा नीला हाथी और नन्हा भूरा बंदर मिलते हैं।",
-"अचानक बंदर ऊँची डाल पर फँस जाता है और मदद पुकारता है।",
-"नीला हाथी आगे बढ़ता है और अपनी सूँड़ से बंदर को सुरक्षित बचाता है।",
-"बंदर खुश होकर हाथी का दिल से धन्यवाद करता है।",
-"दोनों दोस्त मिलकर खुशी-खुशी खेलते हैं और साथ रहने का वादा करते हैं।"
-];
-document.getElementById("result").innerText="कहानी: "+t+"\n\n"+customScenes.map((s,i)=>"सीन "+(i+1)+" ("+(i*6)+"-"+((i+1)*6)+" सेकंड): "+s).join("\n\n")+"\n\nसीख: "+t+" से हमें सच्ची दोस्ती और मदद की भावना सीखने को मिलती है।";
-document.getElementById("status").innerText="कहानी तैयार है। मंजूरी बाकी है।";
+ const topic=$("topic").value.trim() || "हाथी और बंदर की दोस्ती";
+ currentScenes=[
+ `जंगल में ${topic} की प्यारी कहानी शुरू होती है।`,
+ "नन्हा बंदर एक पेड़ की ऊँची डाल पर फँस जाता है।",
+ "नीला हाथी अपनी सूँड़ से बंदर की मदद करता है।",
+ "बंदर सुरक्षित नीचे आकर हाथी को दिल से धन्यवाद देता है।",
+ "दोनों दोस्त खुशी से जंगल में खेलने लगते हैं।"
+ ];
+ $("result").innerText="कहानी: "+topic+"\n\n"+currentScenes.map((scene,i)=>`सीन ${i+1} (${i*6}-${(i+1)*6} सेकंड): ${scene}`).join("\n\n")+"\n\nसीख: सच्चे दोस्त हमेशा एक-दूसरे की मदद करते हैं।";
+ $("status").innerText="कहानी तैयार है। आपकी मंजूरी बाकी है।";
+ storyReady=true;
+ imageReady=false;
+ voiceReady=false;
+ $("images").innerText="अब 5 Image Prompts बनाएँ।";
+ $("voiceSeo").innerText="अब Voice & SEO बनाएँ।";
 }
+
 function makeImages(){
-let t=document.getElementById("topic").value;
-let prompts=scenes.map((s,i)=>"SCENE "+(i+1)+" - "+t+"\nCreate a beautiful 3D children's cartoon illustration. "+s+" Keep the same cute small blue baby elephant and little brown monkey in every scene. Consistent characters, lush green jungle, bright child-friendly colors, vertical 9:16, no text, no watermark.");
-document.getElementById("images").innerText=prompts.join("\n\n----------------\n\n");
+ if(!storyReady) makeStory();
+ const prompts=currentScenes.map((scene,i)=>`SCENE ${i+1}
+Create a beautiful 3D children's cartoon illustration for a children's story.
+${scene}
+Keep the same small blue baby elephant and little brown monkey.
+Consistent character design, green jungle, cute faces,
+bright child-friendly colors, vertical 9:16, no text, no watermark.`);
+ $("images").innerText=prompts.join("\n\n----------------\n\n");
+ imageReady=true;
 }
-function copyImages(){
-let txt=document.getElementById("images").innerText;
-if(!txt || txt.includes("अभी कोई Prompt नहीं बना है")){
-alert("पहले 5 Image Prompts बनाएँ!");
-return;
-}
-navigator.clipboard.writeText(txt).then(()=>{
-alert("सभी 5 Image Prompts कॉपी हो गए हैं!");
-}).catch(()=>{
-alert("कॉपी नहीं हो सका, कृपया मैन्युअल कॉपी करें।");
-});
-}
+
 function makeVoiceAndSeo(){
-const topic=document.getElementById("topic").value.trim() || "हाथी और बंदर की दोस्ती";
-const voiceover="नमस्ते बच्चो! आज की कहानी है "+topic+"।\n\n"+scenes.map((scene,i)=>"सीन "+(i+1)+": "+scene).join("\n\n")+"\n\nइस कहानी से हमें सीख मिलती है कि हमें हमेशा एक-दूसरे की मदद करनी चाहिए। कहानी पसंद आई हो तो वीडियो को लाइक करें और चैनल को सब्सक्राइब करें। फिर मिलेंगे एक नई कहानी के साथ!";
-const title=topic+" | बच्चों की मज़ेदार हिंदी कार्टून कहानी";
-const description="देखिए "+topic+" पर बनी प्यारी हिंदी बच्चों की कार्टून कहानी। इस मज़ेदार कहानी से बच्चों को दोस्ती और एक-दूसरे की मदद करने की सीख मिलती है।\n\n#HindiKahani #KidsCartoon #बच्चोंकीकहानी";
-const tags="हिंदी कहानी, बच्चों की कहानी, हिंदी कार्टून, kids cartoon, Hindi kids story, दोस्ती की कहानी, moral story for kids";
-document.getElementById("voiceSeo").innerText="🎙️ Voiceover Script\n\n"+voiceover+"\n\n📺 YouTube SEO\nशीर्षक: "+title+"\n\nविवरण:\n"+description+"\n\nTags: "+tags;
+ if(!storyReady) makeStory();
+ const topic=$("topic").value.trim() || "हाथी और बंदर की दोस्ती";
+ const voice="नमस्ते बच्चो! आज की प्यारी कहानी है "+topic+"।\n\n"+currentScenes.join("\n\n")+"\n\nसीख: हमेशा दूसरों की मदद करें। धन्यवाद बच्चो!";
+ const seo="शीर्षक: "+topic+" | Hindi Kids Cartoon Story\n\nविवरण: बच्चों के लिए एक प्यारी हिंदी कार्टून कहानी। सच्ची दोस्ती और मदद का सुंदर संदेश।\n\n#HindiKahani #KidsCartoon #Shorts\n\nTags: Hindi story, Kids cartoon, Hindi kids story, Moral story";
+ $("voiceSeo").innerText="VOICEOVER SCRIPT\n\n"+voice+"\n\nYOUTUBE SEO\n\n"+seo;
+ voiceReady=true;
 }
+
+async function copyText(text){
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=text;
+   document.body.appendChild(area);
+   area.select();
+   const copied=document.execCommand("copy");
+   area.remove();
+   if(!copied) throw new Error("Copy failed");
+  }
+  alert("कॉपी सफल हुई!");
+ }catch(error){
+  alert("कॉपी नहीं हुआ। टेक्स्ट को दबाकर मैन्युअल कॉपी करें।");
+ }
+}
+
+function copyImages(){
+ if(!imageReady) makeImages();
+ copyText($("images").innerText);
+}
+
 function buildFullPack(){
-let t=document.getElementById("topic").value.trim() || "हाथी और बंदर की दोस्ती";
-let storyText=document.getElementById("result").innerText;
-let imageText=document.getElementById("images").innerText;
-let voiceSeoText=document.getElementById("voiceSeo").innerText;
-
-let fullPack=
-"=== AI YOUTUBE STUDIO PACK ===\n"+
-"विषय: "+t+"\n\n"+
-storyText+"\n\n"+
-"=== IMAGE PROMPTS ===\n"+
-imageText+"\n\n"+
-voiceSeoText;
-
-navigator.clipboard.writeText(fullPack).then(()=>{
-alert("कहानी, Image Prompts, Voiceover और SEO — पूरा पैक कॉपी हो गया!");
-}).catch(()=>{
-alert("कॉपी नहीं हो सका, कृपया मैन्युअल कॉपी करें।");
-});
+ if(!storyReady) makeStory();
+ if(!imageReady) makeImages();
+ if(!voiceReady) makeVoiceAndSeo();
+ const pack="AI YOUTUBE STUDIO VIDEO PACK\n\n"+$("result").innerText+"\n\n"+$("images").innerText+"\n\n"+$("voiceSeo").innerText;
+ copyText(pack);
 }
-function approve(){document.getElementById("status").innerText="मंजूरी दर्ज हुई। YouTube Upload अभी कनेक्ट नहीं है.";}
-function reject(){document.getElementById("status").innerText="बदलाव के लिए कहानी का विषय बदलें.";}
+
+function approve(){
+ if(!storyReady){alert("पहले कहानी बनाएँ!");return;}
+ $("status").innerText="आपकी कहानी मंजूर हुई। YouTube Upload अभी कनेक्ट नहीं है।";
+}
+
+function reject(){
+ $("status").innerText="कृपया कहानी का विषय बदलें और दोबारा कहानी बनाएँ।";
+}
 </script>
 </body>
 </html>
